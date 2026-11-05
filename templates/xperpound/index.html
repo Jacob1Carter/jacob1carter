@@ -1,0 +1,28 @@
+<!-- xperpound/index.html -->
+
+<html lang="en-gb">
+
+    {% include "xperpound/head.html" %}
+
+    <body>
+
+        <div class="container main-content">
+
+            <form class="barcode-form" method="POST" action="/xperpound/result">
+                <input type="text" pattern="^\d{13}$" id="barcode" name="barcode">
+
+                <select id="vendor" name="vendor">
+                    <option value="ASDA">ASDA</option>
+                    <option value="COOP">Co-op</option>
+                </select>
+
+                <button type="submit">Submit</button>
+            </form>
+
+        </div>
+
+    </body>
+
+</html>
+
+<!-- /xperpound/index.html -->

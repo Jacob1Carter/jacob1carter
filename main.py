@@ -5,6 +5,7 @@ from taskmanagerroutes import tm
 from portfolioroutes import portfolio
 from convert import convert
 from journal import journal
+from xperpound import xpp
 from database import construct_db
 from dotenv import load_dotenv
 
@@ -25,6 +26,7 @@ app.register_blueprint(tm, url_prefix="/taskmanager")
 app.register_blueprint(portfolio, url_prefix="/portfolio")
 app.register_blueprint(convert, url_prefix="/convert")
 app.register_blueprint(journal, url_prefix="/journal")
+app.register_blueprint(xpp, url_prefix="/xperpound")
 
 
 if __name__ == "__main__":
