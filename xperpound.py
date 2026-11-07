@@ -1,7 +1,11 @@
 from flask import session, Blueprint, render_template, request, redirect, jsonify
 import requests
 
+API_KEY = "11a7787d-7090-452e-b030-bbb4f8138074"
+DATASET_ID = "gd_mrul6fboecmswgvrj"
+
 xpp = Blueprint("xperpound", __name__)
+
 
 def get_barcode_data(barcode):
     url = f"https://world.openfoodfacts.org/api/v2/product/{barcode}.json"
@@ -32,8 +36,46 @@ def get_barcode_data(barcode):
         return None
 
 
+def scrape_asda(product_url):
+
+    url = "https://api.brightdata.com/datasets/v3/scrape"
+
+    params = {
+        "dataset_id": DATASET_ID,
+        "notify": "false",
+        "include_errors": "true"
+    }
+
+    headers = {
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json"
+    }
+
+    payload = {
+        "input": [
+            {
+                "url": product_url,
+                "all_variations": True
+            }
+        ]
+    }
+
+    response = requests.post(
+        url,
+        params=params,
+        headers=headers,
+        json=payload,
+        timeout=90
+    )
+
+    response.raise_for_status()
+
+    return response.json()
+
+
 @xpp.route("/")
 def xpp_index():
+    return scrape_asda("https://www.asda.com/groceries/product/serveware-tableware/pink-white-bow-cereal-bowl/9305293")
     return render_template("xperpound/index.html")
 
 
