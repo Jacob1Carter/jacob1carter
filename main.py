@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect
+
 from mainroutes import main
 from apiroutes import api
 from taskmanagerroutes import tm
@@ -6,6 +7,8 @@ from portfolioroutes import portfolio
 from convert import convert
 from journal import journal
 from xperpound import xpp
+from costs import costs
+
 from database import construct_db
 from dotenv import load_dotenv
 
@@ -27,6 +30,7 @@ app.register_blueprint(portfolio, url_prefix="/portfolio")
 app.register_blueprint(convert, url_prefix="/convert")
 app.register_blueprint(journal, url_prefix="/journal")
 app.register_blueprint(xpp, url_prefix="/xperpound")
+app.register_blueprint(costs, url_prefix="/costs")
 
 
 if __name__ == "__main__":
