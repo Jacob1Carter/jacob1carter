@@ -1,0 +1,45 @@
+<!-- costs/query.html -->
+
+<html lang="en-gb">
+
+    {% include "costs/head.html" %}
+
+    <body>
+
+        <div class="container main-content">
+
+            <a href="/costs">Index</a>
+
+            <form method="POST" action="/costs/query">
+                <textarea name="query">{{ query }}</textarea>
+                <button type="submit">Submit</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in columns %}
+                            <th>{{ columns[loop.index] }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                        <tr>
+                            {% for value in row %}
+                                <td>{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+        {% include "base/footer.html" %}
+
+    </body>
+
+</html>
+
+<!-- /costs/query.html -->

@@ -8,7 +8,69 @@
 
         <div class="container main-content">
 
+            <a href="/costs/query">Query</a>
+            <a href="/costs/csv">Csv</a>
+
+            <form method="POST" action="/costs">
+                {% for category in categories_filter %}
+                    <input type="checkbox" name="{{ category }}" id="{{ category }}" {% if categories_filter[category] %}checked{% endif %}>
+                    <label for="{{ category }}">{{ category }}</label>
+                    <br>
+                {% endfor %}
+                <button type="submit">Apply</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in columns %}
+                            <th>{{ columns[loop.index] }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                        <tr>
+                            {% for value in row %}
+                                <td>{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h2>Expenses by category</h2>
             
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category, total in category_totals %}
+                        <tr>
+                            <td>{{ category }}</td>
+                            <td>£{{ "%.2f"|format(total) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h2>Cumulative spending</h2>
+            <canvas id="spending-chart"></canvas>
+
+            <script id="spending-chart-data" type="application/json">
+                {{ {"labels": chart_labels, "totals": cumulative_totals} | tojson }}
+            </script>
+            <script>
+                const chartData = JSON.parse(
+                    document.getElementById("spending-chart-data").textContent
+                );
+            
+                createChart("spending-chart", chartData.labels, chartData.totals);
+            </script>
 
         </div>
 

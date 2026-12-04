@@ -1,0 +1,31 @@
+<!-- costs/csv.html -->
+
+<html lang="en-gb">
+
+    {% include "costs/head.html" %}
+
+    <body>
+
+        <div class="container main-content">
+
+            <a href="/costs">Index</a>
+
+            <h3><strong>THIS WILL WIPE AND RE-WRITE THE COSTS TABLE</strong></h3>
+
+            <form method="POST"
+                action="/costs/load_csv"
+                enctype="multipart/form-data">
+                <input type="file" name="csv_file" accept=".csv" required>
+                <button type="submit">Replace costs with CSV</button>
+            </form>
+
+        </div>
+
+        {% include "base/footer.html" %}
+
+    </body>
+
+</html>
+
+<!-- /costs/csv.html -->
+
